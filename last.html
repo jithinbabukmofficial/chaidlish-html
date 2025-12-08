@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chai D'Lish - Digital Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Lato:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-paper: #fdfbf7;      /* Creamy paper color */
+            --text-dark: #2c2520;     /* Dark Coffee/Black */
+            --accent-gold: #cfa76e;   /* Gold/Beige */
+            --accent-orange: #d35400; /* Burnt Orange */
+            --border-color: #e5e0d8;
+        }
+
+        body {
+            background-color: #e0dcd5; /* Darker background outside the 'paper' */
+            font-family: 'Lato', sans-serif;
+            color: var(--text-dark);
+            margin: 0;
+            padding: 20px;
+        }
+
+        /* The "Paper" Container */
+        .menu-card {
+            max-width: 800px;
+            margin: 0 auto;
+            background-color: var(--bg-paper);
+            padding: 40px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
+            border: 1px solid #d4d0c7;
+            position: relative;
+        }
+
+        /* Header Styling */
+        header {
+            text-align: center;
+            border-bottom: 2px double var(--accent-orange);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            color: var(--accent-orange);
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-size: 1.2rem;
+            color: #666;
+            margin-top: 5px;
+            font-style: italic;
+        }
+
+        /* Section Headings */
+        h2 {
+            font-family: 'Playfair Display', serif;
+            color: var(--text-dark);
+            text-align: center;
+            font-size: 2rem;
+            margin-top: 40px;
+            margin-bottom: 20px;
+            position: relative;
+            text-transform: uppercase;
+        }
+
+        /* Decorative lines around headers */
+        h2::after {
+            content: '';
+            display: block;
+            width: 60px;
+            height: 3px;
+            background-color: var(--accent-orange);
+            margin: 10px auto 0;
+        }
+
+        /* Menu Item Layout */
+        .menu-grid {
+            display: grid;
+            grid-template-columns: 1fr; /* Single column for mobile, splits on desktop */
+            gap: 20px;
+        }
+
+        @media (min-width: 600px) {
+            .menu-grid-2-col {
+                grid-template-columns: 1fr 1fr;
+                gap: 40px;
+            }
+        }
+
+        .menu-item {
+            margin-bottom: 15px;
+        }
+
+        .item-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: baseline;
+            border-bottom: 1px dotted #ccc; /* The classic menu dot leader */
+        }
+
+        .item-name {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background-color: var(--bg-paper); /* Covers the dots behind text */
+            padding-right: 10px;
+        }
+
+        .item-price {
+            font-weight: 700;
+            color: var(--accent-orange);
+            background-color: var(--bg-paper);
+            padding-left: 10px;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-top: 5px;
+            line-height: 1.4;
+            font-style: italic;
+        }
+
+        /* Allergens */
+        .allergen {
+            font-size: 0.7em;
+            vertical-align: super;
+            color: var(--accent-orange);
+            margin-left: 2px;
+        }
+
+        /* Footer / Contact */
+        .footer {
+            margin-top: 50px;
+            text-align: center;
+            border-top: 2px double var(--accent-orange);
+            padding-top: 20px;
+            font-size: 0.9rem;
+        }
+        
+        .contact-info {
+            font-weight: bold;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+        }
+
+        .allergen-key {
+            font-size: 0.8rem;
+            color: #777;
+            margin-top: 20px;
+            padding: 10px;
+            background: #f4f0e6;
+            border-radius: 4px;
+        }
+
+        /* Printable fix */
+        @media print {
+            body { background: none; }
+            .menu-card { box-shadow: none; border: none; width: 100%; max-width: none; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="menu-card">
+        <header>
+            <h1>Chai D'Lish</h1> <div class="subtitle">Authentic Kerala & South Indian Cuisine</div>
+            <div style="margin-top:10px; font-weight:bold;">BREAKFAST • LUNCH • DINNER</div> </header>
+
+        <h2>Starters</h2> <div class="menu-grid menu-grid-2-col">
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Omlette <span class="allergen">E</span></span>
+                    <span class="item-price">£3.50</span>
+                </div>
+                [cite_start]<div class="item-desc">Fluffy, spicy egg cooked with shallots, green chillies and curry leaves. [cite: 27]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Pappadam & Pickle Tray</span>
+                    <span class="item-price">£3.50</span>
+                </div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Methu Vadav <span class="allergen">V</span></span>
+                    <span class="item-price">£5.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Crispy and spicy doughnut made with black lentils, served with coconut chutney. [cite: 30]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Gopi 65</span>
+                    <span class="item-price">£5.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Crispy cauliflower with spices. [cite: 30]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Pani Puri <span class="allergen">V</span></span>
+                    <span class="item-price">£4.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Classic Indian street food, tamarind water & chilli chickpeas, onion & spices. [cite: 30]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Chicken Cutlet</span>
+                    <span class="item-price">£6.25</span>
+                </div>
+                [cite_start]<div class="item-desc">Tender chicken, potato & spices coated in crunchy breadcrumb. [cite: 30]</div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Beef Cutlet <span class="allergen">G</span></span>
+                    <span class="item-price">£6.25</span>
+                </div>
+                [cite_start]<div class="item-desc">Tender beef, potato & spices coated in crunchy breadcrumb. [cite: 30]</div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Egg Puffs <span class="allergen">E</span></span>
+                    <span class="item-price">£4.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Golden flaky puff pastry encases a warmly spiced onion masala and half-boiled egg. [cite: 30]</div>
+            </div>
+        </div>
+
+        <h2>Dosa & Idly</h2> <p style="text-align:center; font-style:italic;">All dishes are served with sambar and chutney</p> <div class="menu-grid menu-grid-2-col">
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Idly Set <span class="allergen">V</span></span>
+                    <span class="item-price">£5.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Delicious and healthy steamed cake made with rice and black lentils. [cite: 33]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Masala Dosa <span class="allergen">V</span></span>
+                    <span class="item-price">£6.95</span>
+                </div>
+                [cite_start]<div class="item-desc">Famous South Indian crepes stuffed with potato masala. [cite: 37]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Ghee Roast</span>
+                    <span class="item-price">£6.95</span>
+                </div>
+                [cite_start]<div class="item-desc">Crispy pancake topped with clarified butter. [cite: 41]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Thattu Dosa <span class="allergen">V</span></span>
+                    <span class="item-price">£6.95</span>
+                </div>
+                [cite_start]<div class="item-desc">Fermented rice and lentil pancakes. [cite: 41]</div>
+            </div>
+        </div>
+
+        <h2>Mains</h2> <div class="menu-grid menu-grid-2-col">
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Paneer Butter Masala <span class="allergen">N</span></span>
+                    <span class="item-price">£9.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Rich creamy tomato and butter sauce with cubes of Indian cottage cheese. [cite: 70]</div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Veg Korma <span class="allergen">V</span></span>
+                    <span class="item-price">£8.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Creamy mixed vegetable curry made with coconut milk, ginger & garlic. [cite: 71]</div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Butter Chicken <span class="allergen">C</span></span>
+                    <span class="item-price">£10.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Rich creamy tomato and butter sauce with succulent chicken tikka. [cite: 72]</div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Kerala Chicken Curry <span class="allergen">C</span></span>
+                    <span class="item-price">£10.99</span>
+                </div>
+                [cite_start]<div class="item-desc">Village-style preparation chicken curry with special spices. [cite: 74]</div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Beef Roast <span class="allergen">C</span></span>
+                    <span class="item-price">£11.99</span>
+                </div>
+                <div class="item-desc">Slow cooked beef with thick and tangy spices. [cite_start]Recommended with Kerala Parotta. [cite: 77]</div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Fish Curry <span class="allergen">D</span></span>
+                    <span class="item-price">£13.50</span>
+                </div>
+                [cite_start]<div class="item-desc">Salmon in blend of tomato, cocum, ginger and garlic, finished with coconut milk. [cite: 84]</div>
+            </div>
+        </div>
+
+        <h2>Rice & Breads</h2> <div class="menu-grid menu-grid-2-col">
+            <div class="menu-item">
+                <div class="item-row"><span class="item-name">Plain Rice</span><span class="item-price">£2.95</span></div>
+                <div class="item-row"><span class="item-name">Kerala Parotta <span class="allergen">D G</span></span><span class="item-price">£2.95</span></div>
+                <div class="item-row"><span class="item-name">Chapathi <span class="allergen">C</span></span><span class="item-price">£2.00</span></div>
+                <div class="item-row"><span class="item-name">Appam</span><span class="item-price">£2.00</span></div>
+            </div>
+            <div class="menu-item">
+                <div class="item-row"><span class="item-name">Fried Rice (Veg)</span><span class="item-price">£5.99</span></div>
+                <div class="item-row"><span class="item-name">Fried Rice (Chicken)</span><span class="item-price">£6.99</span></div>
+                <div class="item-row"><span class="item-name">Fried Rice (Mixed)</span><span class="item-price">£8.99</span></div>
+            </div>
+        </div>
+
+        <h2>Specials</h2> <p style="text-align:center; font-size:0.9rem;">South Indian street food made of shredded parotta minced with spicy curry</p>
+        <div class="menu-grid menu-grid-2-col">
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Chicken Kothuparotta</span>
+                    <span class="item-price">£9.99</span>
+                </div>
+            </div>
+             <div class="menu-item">
+                <div class="item-row">
+                    <span class="item-name">Beef Kothuparotta <span class="allergen">C</span></span>
+                    <span class="item-price">£10.99</span>
+                </div>
+            </div>
+        </div>
+
+        <h2>Drinks</h2> <div class="menu-grid menu-grid-2-col">
+            <div>
+                <h3 style="text-align:center; font-family:'Playfair Display'; color:var(--accent-orange);">Hot Drinks</h3>
+                <div class="item-row"><span class="item-name">Indian Tea</span><span class="item-price">£2.00</span></div>
+                <div class="item-row"><span class="item-name">Masala Tea</span><span class="item-price">£2.50</span></div>
+                <div class="item-row"><span class="item-name">Filter Coffee</span><span class="item-price">£2.99</span></div>
+            </div>
+            <div>
+                <h3 style="text-align:center; font-family:'Playfair Display'; color:var(--accent-orange);">Fresh Juices & Coolers</h3>
+                <div class="item-row"><span class="item-name">Fresh Juices (Orange/Pineapple)</span><span class="item-price">£3.99</span></div>
+                <div class="item-row"><span class="item-name">Lime Coolers (Fresh/Mint)</span><span class="item-price">£2.50</span></div>
+                <div class="item-row"><span class="item-name">Mojitos (Various Flavours)</span><span class="item-price">£3.50</span></div>
+                <div class="item-row"><span class="item-name">Milkshakes</span><span class="item-price">£4.99</span></div>
+            </div>
+        </div>
+
+        <div class="footer">
+            <div class="contact-info">
+                20 Friday Street, Minehead, TA24 5TH <br> Tel: +44 7426 782 449 | Email: Chaidlish@gmail.com </div>
+            <div class="allergen-key">
+                <strong>ALLERGENS:</strong> [D] Dairy | [G] Gluten | [E] Eggs | [N] Nuts | [C] Crustaceans <br> <em>Please inform your waiter or the team of any allergies.</em>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
