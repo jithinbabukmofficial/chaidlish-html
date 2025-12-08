@@ -3,464 +3,304 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Chai D’lish | South Indian Resto Café in Minehead</title>
-    <meta name="description" content="Welcome to Chai D’lish, Minehead’s cosy Indian Resto Café. Enjoy authentic South Indian breakfast, thalis, biriyani, and chai.">
-    
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
-    
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
-
+    <title>Chai D'Lish - Authentic Kerala & South Indian Cuisine</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;600;800&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
     <style>
-        /* --- CSS VARIABLES & RESET --- */
         :root {
-            --primary: #d35400; /* Saffron/Spice Orange */
-            --secondary: #2d6a4f; /* Deep Green */
-            --accent: #f4d03f; /* Turmeric Yellow */
-            --light: #fdfbf7; /* Cream */
-            --dark: #2c3e50;
-            --text: #555;
-            --font-head: 'Playfair Display', serif;
-            --font-body: 'Lato', sans-serif;
+            --primary-color: #d35400;      /* Burnt Orange/Saffron */
+            --secondary-color: #2c3e50;    /* Dark Slate/Navy */
+            --accent-color: #f39c12;       /* Bright Accent */
+            --bg-light: #fdf6e3;           /* Creamy Background */
+            --text-dark: #333;
+            --light-text: #fff;
         }
 
-        * {
+        /* Base Styles */
+        body {
+            font-family: 'Montserrat', sans-serif;
+            background-color: var(--bg-light);
+            color: var(--text-dark);
             margin: 0;
             padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            font-family: var(--font-body);
-            color: var(--text);
-            background-color: var(--light);
             line-height: 1.6;
-        }
-
-        h1, h2, h3, h4 {
-            font-family: var(--font-head);
-            color: var(--dark);
-        }
-
-        a {
-            text-decoration: none;
-            color: inherit;
-            transition: 0.3s;
-        }
-
-        ul {
-            list-style: none;
+            scroll-behavior: smooth;
         }
 
         .container {
-            width: 90%;
             max-width: 1200px;
             margin: 0 auto;
-            padding: 0 15px;
+            padding: 0 20px;
         }
 
-        .btn {
-            display: inline-block;
-            padding: 12px 30px;
-            background-color: var(--primary);
-            color: white;
-            border-radius: 5px;
-            font-weight: 700;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            border: 2px solid var(--primary);
-            margin-bottom: 20px;
-        }
-
-        .btn:hover {
-            background-color: transparent;
-            color: var(--primary);
-        }
-
-        .btn-outline {
-            background-color: transparent;
-            border: 2px solid white;
-            margin-left: 10px;
-        }
-
-        .btn-outline:hover {
-            background-color: white;
-            color: var(--dark);
-        }
-
-        /* --- HEADER --- */
+        /* --- Header & Navigation --- */
         header {
-            background-color: white;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            padding: 1rem 0;
             position: sticky;
             top: 0;
             z-index: 1000;
-            padding: 15px 0;
+            box-shadow: 0 2px 5px rgba(0,0,0,0.3);
         }
 
-        nav {
+        .nav-content {
             display: flex;
             justify-content: space-between;
             align-items: center;
         }
 
         .logo {
-            font-family: var(--font-head);
+            font-family: 'Playfair Display', serif;
             font-size: 1.8rem;
-            font-weight: 700;
-            color: var(--secondary);
+            font-weight: 800;
+            color: var(--accent-color);
+            text-transform: uppercase;
+            letter-spacing: 2px;
         }
 
-        .nav-links {
+        nav ul {
+            list-style: none;
             display: flex;
             gap: 25px;
+            margin: 0;
+            padding: 0;
         }
 
-        .nav-links a {
-            font-weight: 700;
-            font-size: 0.9rem;
-            text-transform: uppercase;
+        nav a {
+            color: var(--light-text);
+            text-decoration: none;
+            font-weight: 600;
+            transition: color 0.3s;
         }
 
-        .nav-links a:hover {
-            color: var(--primary);
+        nav a:hover {
+            color: var(--primary-color);
         }
 
-        .hamburger {
-            display: none;
-            font-size: 1.5rem;
-            cursor: pointer;
-            background: none;
-            border: none;
-            color: var(--dark);
-        }
-
-        /* --- HERO SECTION --- */
+        /* --- Hero Section --- */
         #hero {
-            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=1950&q=80');
+            background: linear-gradient(rgba(0,0,0,0.65), rgba(0,0,0,0.65)), url('https://images.unsplash.com/photo-1549488344-9f44b2075678?ixlib=rb-1.2.1&auto=format&fit=crop&w=1600&h=800&q=80');
             background-size: cover;
             background-position: center;
-            height: 80vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
+            color: var(--light-text);
             text-align: center;
-            color: white;
+            padding: 150px 20px;
         }
 
-        #hero h1 {
-            font-size: 3.5rem;
+        #hero h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
             margin-bottom: 10px;
-            color: white;
+            color: var(--accent-color);
+            text-shadow: 1px 1px 5px rgba(0, 0, 0, 0.5);
         }
 
         #hero p {
-            font-size: 1.5rem;
-            margin-bottom: 30px;
-            font-weight: 300;
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 30px;
         }
 
-        /* --- INTRO SECTION --- */
-        #intro {
-            padding: 60px 0;
-            text-align: center;
+        .cta-button {
+            display: inline-block;
+            background-color: var(--primary-color);
+            color: var(--light-text);
+            padding: 12px 30px;
+            text-decoration: none;
+            font-weight: 600;
+            border-radius: 5px;
+            transition: background-color 0.3s;
+            border: 2px solid var(--primary-color);
         }
 
-        .intro-icons {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin-top: 20px;
-            flex-wrap: wrap;
+        .cta-button:hover {
+            background-color: transparent;
+            border-color: var(--light-text);
+            color: var(--light-text);
         }
 
-        .intro-icons span {
-            background: #eee;
-            padding: 8px 15px;
-            border-radius: 20px;
-            font-size: 0.9rem;
-        }
-
-        /* --- HIGHLIGHT CARDS --- */
-        #highlights {
-            background-color: #fff;
-            padding: 60px 0;
-        }
-
-        .grid-3 {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-            gap: 20px;
-            margin-top: 40px;
-        }
-
-        .card {
-            background: white;
-            border-radius: 10px;
-            overflow: hidden;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-            transition: transform 0.3s;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-        }
-
-        .card img {
-            width: 100%;
-            height: 200px;
-            object-fit: cover;
-        }
-
-        .card-content {
-            padding: 20px;
-            text-align: center;
-        }
-
-        /* --- MENU SECTION --- */
+        /* --- Menu Section --- */
         #menu {
             padding: 80px 0;
-            background-color: var(--light);
         }
 
         .section-title {
+            font-family: 'Playfair Display', serif;
             text-align: center;
-            margin-bottom: 50px;
-        }
-
-        .section-title h2 {
             font-size: 2.5rem;
-            color: var(--secondary);
+            color: var(--secondary-color);
+            margin-bottom: 50px;
+            position: relative;
         }
 
-        .section-title p {
-            color: var(--primary);
-            font-style: italic;
-        }
-
-        .menu-category {
-            margin-bottom: 40px;
+        .section-title::after {
+            content: "";
+            display: block;
+            width: 80px;
+            height: 3px;
+            background-color: var(--primary-color);
+            margin: 15px auto 0;
         }
 
         .menu-category h3 {
-            border-bottom: 2px solid var(--secondary);
-            padding-bottom: 10px;
-            margin-bottom: 30px; 
-            display: inline-block;
+            font-family: 'Playfair Display', serif;
             font-size: 1.8rem;
-            color: var(--secondary);
+            color: var(--primary-color);
+            text-align: center;
+            margin-top: 40px;
+            margin-bottom: 25px;
         }
 
         .menu-grid {
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
-            gap: 40px;
+            gap: 30px;
         }
 
-        /* 💡 NEW MENU STYLING: CARD LAYOUT */
-        
-        .category-content-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Responsive inner grid */
-            gap: 20px;
-            margin-bottom: 30px;
-        }
-
-        .menu-card {
-            background-color: white; 
+        .menu-item-card {
+            background: var(--light-text);
             padding: 20px;
             border-radius: 8px;
-            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
-            transition: transform 0.3s;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+            border-left: 4px solid var(--accent-color);
+        }
+
+        .item-header {
             display: flex;
-            flex-direction: column;
             justify-content: space-between;
-            min-height: 100px; /* Ensures smaller cards have some height */
+            align-items: flex-start;
+            margin-bottom: 8px;
         }
 
-        .menu-card:hover {
-            transform: translateY(-3px);
-            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.15);
-        }
-
-        .menu-card strong {
-            font-family: var(--font-head);
-            color: var(--dark);
-            font-size: 1.1rem;
-            display: block;
-            margin-bottom: 5px;
-        }
-
-        span.price {
-            font-size: 1.3rem;
+        .item-name {
             font-weight: 700;
-            color: var(--primary); 
-            margin-top: 10px;
-            align-self: flex-end;
+            font-size: 1.1rem;
+            color: var(--secondary-color);
+            line-height: 1.3;
         }
 
-        .menu-card .menu-note {
-            font-size: 0.85rem;
-            color: var(--text);
-            margin: 0;
+        .item-price {
+            font-weight: 800;
+            color: var(--primary-color);
+            font-size: 1.2rem;
+            white-space: nowrap;
+            margin-left: 15px;
+        }
+
+        .item-desc {
+            font-size: 0.9rem;
+            color: #666;
+            font-style: italic;
         }
         
-        /* Resetting previous flex styles on the wrapper class */
-        .menu-item {
-            display: block;
-            border-bottom: none; 
-            padding-bottom: 0;
-            margin-bottom: 0;
+        .allergen-tag {
+            font-size: 0.75rem;
+            background-color: #eee;
+            padding: 2px 5px;
+            border-radius: 3px;
+            margin-left: 5px;
+            vertical-align: top;
+            color: var(--primary-color);
         }
-        /* 💡 END NEW MENU STYLING */
-
-        /* --- ABOUT & FEATURES --- */
-        #about {
-            background-color: var(--secondary);
-            color: white;
-            padding: 80px 0;
-        }
-
-        #about h2 {
-            color: white;
-        }
-
-        .features {
+        
+        /* Specific Drink/Bread Layouts */
+        .two-column-list {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            text-align: center;
-            margin-top: 40px;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-top: 20px;
         }
-
-        .feature-box i {
-            font-size: 2.5rem;
-            color: var(--accent);
-            margin-bottom: 15px;
+        .two-column-list h4 {
+            font-family: 'Playfair Display', serif;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+            border-bottom: 1px dashed var(--accent-color);
+            padding-bottom: 5px;
         }
-
-        /* --- GALLERY --- */
-        #gallery {
-            padding: 60px 0;
+        .two-column-list ul {
+            list-style: none;
+            padding: 0;
         }
-        
-        .gallery-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 10px;
-        }
-
-        .gallery-grid img {
-            width: 100%;
-            height: 250px;
-            object-fit: cover;
-            border-radius: 5px;
-            transition: opacity 0.3s;
-        }
-        
-        .gallery-grid img:hover {
-            opacity: 0.8;
-        }
-
-        /* --- LOCATION & CONTACT --- */
-        #contact {
-            padding: 60px 0;
-            background-color: #fff;
-        }
-
-        .contact-wrapper {
+        .two-column-list li {
             display: flex;
-            flex-wrap: wrap;
-            gap: 40px;
+            justify-content: space-between;
+            padding: 5px 0;
+            border-bottom: 1px dotted #ccc;
         }
 
-        .contact-info, .map-container {
-            flex: 1;
-            min-width: 300px;
+        /* --- About Section --- */
+        #about {
+            background-color: var(--secondary-color);
+            color: var(--light-text);
+            padding: 80px 0;
+            text-align: center;
+        }
+
+        #about p {
+            max-width: 800px;
+            margin: 20px auto 40px;
+            font-size: 1.1rem;
+        }
+        
+        /* --- Contact/Footer Section --- */
+        #contact {
+            padding: 80px 0 40px;
+            text-align: center;
         }
 
         .contact-info p {
-            margin-bottom: 10px;
             font-size: 1.1rem;
+            margin: 10px 0;
+            font-weight: 600;
+        }
+
+        .contact-info a {
+            color: var(--primary-color);
+            text-decoration: none;
         }
         
-        .contact-info a:hover {
-            color: var(--primary);
-            text-decoration: underline;
-        }
-
-        .contact-info i {
-            color: var(--primary);
-            margin-right: 10px;
-            width: 20px;
-            text-align: center;
-        }
-
-        iframe {
-            width: 100%;
-            height: 350px;
-            border: 0;
-            border-radius: 10px;
-            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
-        }
-
-        /* --- FOOTER --- */
-        footer {
-            background-color: var(--dark);
-            color: white;
-            text-align: center;
-            padding: 30px 0;
+        .allergen-disclaimer {
+            margin-top: 40px;
+            padding: 15px;
+            background-color: #ffeccf;
+            border-radius: 5px;
+            color: var(--text-dark);
             font-size: 0.9rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            border: 1px solid var(--primary-color);
+        }
+        
+        footer {
+            margin-top: 40px;
+            padding: 20px 0;
+            border-top: 1px solid #ddd;
+            font-size: 0.85rem;
+            color: #777;
         }
 
-        .social-links {
-            margin-top: 10px;
-        }
-
-        .social-links a {
-            color: white;
-            margin: 0 10px;
-            font-size: 1.2rem;
-        }
-
-        /* --- MOBILE RESPONSIVE --- */
-        @media (max-width: 768px) {
-            .nav-links {
-                display: none;
-                flex-direction: column;
-                background: white;
-                position: absolute;
-                top: 70px;
-                right: 0;
-                width: 100%;
-                text-align: center;
-                padding: 20px 0;
-                box-shadow: 0 5px 5px rgba(0,0,0,0.1);
-            }
-
-            .nav-links.active {
-                display: flex;
-            }
-
-            .hamburger {
-                display: block;
-            }
-
-            #hero h1 {
-                font-size: 2.5rem;
-            }
-            
+        /* --- Responsive Design --- */
+        @media (max-width: 900px) {
             .menu-grid {
                 grid-template-columns: 1fr;
             }
-            
-            .category-content-grid {
-                grid-template-columns: 1fr; /* Stack cards on very small screens */
+        }
+        
+        @media (max-width: 768px) {
+            .nav-content {
+                flex-direction: column;
             }
-
-            .contact-wrapper {
-                gap: 20px;
+            nav ul {
+                margin-top: 15px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+            #hero h2 {
+                font-size: 3rem;
+            }
+            .two-column-list {
+                grid-template-columns: 1fr;
             }
         }
     </style>
@@ -468,443 +308,222 @@
 <body>
 
     <header>
-        <div class="container">
-            <nav role="navigation">
-                <a href="#" class="logo">Chai D’lish</a>
-                <button class="hamburger" id="hamburger-btn" aria-label="Toggle navigation menu" aria-expanded="false">
-                    <i class="fas fa-bars"></i>
-                </button>
-                <div class="nav-links" id="navLinks">
-                    <a href="#hero">Home</a>
-                    <a href="#about">About</a>
-                    <a href="#menu">Menu</a>
-                    <a href="#gallery">Gallery</a>
-                    <a href="#contact">Contact</a>
-                </div>
+        <div class="container nav-content">
+            <div class="logo">Chai D'Lish</div>
+            <nav>
+                <ul>
+                    <li><a href="#hero">Home</a></li>
+                    <li><a href="#menu">Menu</a></li>
+                    <li><a href="#about">Our Story</a></li>
+                    <li><a href="#contact">Contact</a></li>
+                </ul>
             </nav>
         </div>
     </header>
 
     <section id="hero">
         <div class="container">
-            <h1>Chai D’lish</h1>
-            <p>A Slice of South India in Every Bite</p>
-            <div class="hero-btns">
-                <a href="#menu" class="btn">View Menu</a>
-                <a href="tel:+441234567890" class="btn btn-outline">Call to Order</a>
-            </div>
-        </div>
-    </section>
-
-    <section id="intro">
-        <div class="container">
-            <h2>Welcome to Chai D’lish</h2>
-            <p style="max-width: 700px; margin: 15px auto;">Minehead’s cosy Indian Resto Café, serving real South Indian flavours from morning to night. Enjoy wholesome breakfasts, flavour-packed lunch plates, and satisfying dinner meals — all freshly made with authentic home-style recipes.</p>
-            <div class="intro-icons">
-                <span>🥞 Breakfast</span>
-                <span>🍛 Lunch</span>
-                <span>🍽️ Dinner</span>
-                <span>☕ Drinks</span>
-                <span>🍨 Desserts</span>
-            </div>
-        </div>
-    </section>
-
-    <section id="highlights">
-        <div class="container">
-            <div class="section-title">
-                <h2>What We Serve</h2>
-                <p>Authentic flavors, fresh ingredients</p>
-            </div>
-            <div class="grid-3">
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1589301760014-d929f3979dbc?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Masala Dosa">
-                    <div class="card-content">
-                        <h3>Breakfast & Dosa</h3>
-                        <p>Crispy Dosas, fluffy Idlies, and Appams served with sambar and chutneys.</p>
-                    </div>
-                </div>
-            
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1546833999-b9f581a1996d?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Thali">
-                    <div class="card-content">
-                        <h3>Meals & Thalis</h3>
-                        <p>A complete meal on a plate. Veg and Non-Veg traditional South Indian Thalis.</p>
-                    </div>
-                </div>
-            
-                <div class="card">
-                    <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Kerala Chicken Curry" />
-                    <div class="card-content">
-                        <h3>Curries & Combos</h3>
-                        <p>Rich curries like Beef Roast, Kothu Parotta, and classic Butter Chicken.</p>
-                    </div>
-                </div>
-            </div>
+            <h2>Taste of Kerala, Here in Minehead</h2>
+            <p>Welcome to Chai D'Lish, serving authentic and delicious Kerala and South Indian cuisine for breakfast, lunch, and dinner.</p>
+            <a href="#menu" class="cta-button">View Our Full Menu</a>
         </div>
     </section>
 
     <section id="menu">
         <div class="container">
-            <div class="section-title">
-                <h2>Our Menu</h2>
-                <p>From Crunchy Nibbles to Sweet Endings</p>
-            </div>
+            <h2 class="section-title">The Menu</h2>
 
-            <div class="menu-grid">
-                
-                <div>
-                    <div class="menu-category">
-                        <h3>Starters</h3>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item">
-                                <div><strong>Pappadam with pickle tray</strong></div>
-                                <span class="price">£3.50</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Methu vada</strong>
-                                    <span class="menu-note">Crispy and spicy doughnut made with black lentils, served with coconut chutney.</span>
-                                </div>
-                                <span class="price">£5.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Gobi 65</strong>
-                                    <span class="menu-note">Crispy cauliflower with spices.</span>
-                                </div>
-                                <span class="price">£5.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Pani puri</strong>
-                                    <span class="menu-note">Classic Indian street food, tamarind water & chilli chickpeas, onions & spices.</span>
-                                </div>
-                                <span class="price">£4.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Chicken cutlet</strong>
-                                    <span class="menu-note">Tender chicken, potato & spices coated in a crunchy breadcrumb.</span>
-                                </div>
-                                <span class="price">£6.25</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Beef cutlet</strong>
-                                    <span class="menu-note">Tender beef, potato & spices coated in a crunchy breadcrumb.</span>
-                                </div>
-                                <span class="price">£6.25</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Egg puff</strong>
-                                    <span class="menu-note">Golden flaky puff pastry encases a warmly spiced onion masala and a half-boiled egg.</span>
-                                </div>
-                                <span class="price">£4.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Omelette</strong>
-                                    <span class="menu-note">Fluffy, spicy egg cooked with shallots, green chillies and curry leaves.</span>
-                                </div>
-                                <span class="price">£3.50</span>
-                            </div>
+            <div class="menu-category">
+                <h3>Breakfast & Dosa</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Idly Set <span class="allergen-tag">V</span></span>
+                            <span class="item-price">£5.99</span>
                         </div>
+                        <div class="item-desc">Delicious and healthy steamed cake made with rice and black lentils.</div>
                     </div>
-
-                    <div class="menu-category">
-                        <h3>Breakfast, Dosa & Idly</h3>
-                        <span class="menu-note" style="margin-top: -20px; margin-bottom: 20px;">All dosas & idly served with sambar and chutney.</span>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Idly set</strong>
-                                    <span class="menu-note">Delicious and healthy steamed cake made with rice and black lentils.</span>
-                                </div>
-                                <span class="price">£5.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Masala dosa</strong>
-                                    <span class="menu-note">Famous South Indian tasty crepe stuffed with potato masala.</span>
-                                </div>
-                                <span class="price">£6.95</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Ghee roast</strong>
-                                    <span class="menu-note">Crispy pancake topped with clarified butter.</span>
-                                </div>
-                                <span class="price">£6.95</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Thattu dosa</strong>
-                                    <span class="menu-note">Fermented rice and lentil pancakes.</span>
-                                </div>
-                                <span class="price">£6.95</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Puri masala</strong>
-                                    <span class="menu-note">Fluffy, fried puffed bread with a mildly spiced, yellow potato curry.</span>
-                                </div>
-                                <span class="price">£6.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Appam Combo</strong>
-                                    <span class="menu-note">Mildly sweet pancake with choice of veg korma, egg roast or chicken roast.</span>
-                                </div>
-                                <span class="price">£7.99</span>
-                            </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Masala Dosa <span class="allergen-tag">V</span></span>
+                            <span class="item-price">£6.95</span>
                         </div>
+                        <div class="item-desc">Famous South Indian tasty crepes stuffed with potato masala.</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Puri Masala</span>
+                            <span class="item-price">£6.99</span>
+                        </div>
+                        <div class="item-desc">Fluffy fried puffed bread made from whole wheat flour with a mildly spiced yellow potato curry.</div>
+                    </div>
+                     <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Appam Set (with Veg Korma / Egg Roast / Chicken Roast)</span>
+                            <span class="item-price">£7.99</span>
+                        </div>
+                        <div class="item-desc">A mildly sweet pancake made with fermented rice batter and coconut milk.</div>
                     </div>
                 </div>
+            </div>
 
-                <div>
-                    <div class="menu-category">
-                        <h3>Thali Meals & Biriyani</h3>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item">
-                                <div><strong>Veg thali meals</strong>
-                                <span class="menu-note">Served only at lunch times.</span></div>
-                                <span class="price">£12.95</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Non veg thali meals</strong>
-                                <span class="menu-note">Chicken / Beef / Lamb / Fish. Served at lunch.</span></div>
-                                <span class="price">£13.95</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div>
-                                    <strong>Chicken biriyani</strong>
-                                    <span class="menu-note">Authentic Kerala style biriyani served with chicken on bone, raita and pickle.</span>
-                                </div>
-                                <span class="price">£9.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Lamb biriyani</strong></div>
-                                <span class="price">£11.99</span>
-                            </div>
+            <div class="menu-category">
+                <h3>Starters & Street Food</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Pani Puri <span class="allergen-tag">V</span></span>
+                            <span class="item-price">£4.99</span>
                         </div>
+                        <div class="item-desc">Classic Indian street food: tamarind water & chilli chickpeas, onion & spices.</div>
                     </div>
-
-                    <div class="menu-category">
-                        <h3>Mains (Curries)</h3>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item">
-                                <div><strong>Paneer butter masala</strong></div>
-                                <span class="price">£9.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Veg korma</strong></div>
-                                <span class="price">£8.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Chana masala</strong></div>
-                                <span class="price">£8.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Chicken roast</strong></div>
-                                <span class="price">£10.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Butter chicken</strong></div>
-                                <span class="price">£10.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Beef roast</strong></div>
-                                <span class="price">£11.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Lamb curry</strong></div>
-                                <span class="price">£12.50</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Fish curry</strong>
-                                <span class="menu-note">Salmon in a blend of tomato, coconut, ginger and garlic.</span></div>
-                                <span class="price">£13.50</span>
-                            </div>
+                     <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Methu Vadav <span class="allergen-tag">V</span></span>
+                            <span class="item-price">£5.99</span>
                         </div>
+                        <div class="item-desc">Crispy and spicy doughnut made with black lentils, served with coconut chutney.</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Chicken Cutlet</span>
+                            <span class="item-price">£6.25</span>
+                        </div>
+                        <div class="item-desc">Tender chicken, potato & spices coated in a crunchy breadcrumb.</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Egg Puffs <span class="allergen-tag">E</span></span>
+                            <span class="item-price">£4.99</span>
+                        </div>
+                        <div class="item-desc">Golden flaky puff pastry encases a warmly spiced onion masala and a half-boiled egg.</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="menu-category">
+                <h3>Mains Curries</h3>
+                <div class="menu-grid">
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Butter Chicken</span>
+                            <span class="item-price">£10.99</span>
+                        </div>
+                        <div class="item-desc">A rich creamy tomato and butter sauce with succulent chicken tikka.</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Beef Roast</span>
+                            <span class="item-price">£11.99</span>
+                        </div>
+                        <div class="item-desc">Slow cooked beef with thick and tangy spices. Recommended with Kerala Parotta.</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Fish Curry <span class="allergen-tag">D</span></span>
+                            <span class="item-price">£13.50</span>
+                        </div>
+                        <div class="item-desc">Salmon in blend of tomato, cocum, ginger and garlic, finished with coconut milk.</div>
+                    </div>
+                    <div class="menu-item-card">
+                        <div class="item-header">
+                            <span class="item-name">Veg Korma <span class="allergen-tag">V</span></span>
+                            <span class="item-price">£8.99</span>
+                        </div>
+                        <div class="item-desc">Creamy mixed vegetable curry made with coconut milk, ginger & garlic.</div>
                     </div>
                 </div>
             </div>
             
-            <hr style="margin: 40px 0; border: 0; border-top: 1px solid #ddd;">
-
-            <div class="menu-grid">
-                
-                <div>
-                    <div class="menu-category">
-                        <h3>Hot Drinks & Shakes</h3>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item"><div><strong>Masala tea</strong></div><span class="price">£2.50</span></div>
-                            <div class="menu-card menu-item"><div><strong>Filter coffee</strong></div><span class="price">£2.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Mint / Lemon / Tulsi Tea</strong></div><span class="price">£2.00</span></div>
-                            <div class="menu-card menu-item"><div><strong>Boost</strong></div><span class="price">£2.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Mango Shake</strong></div><span class="price">£4.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Tender Coconut Shake</strong></div><span class="price">£4.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Oreo Shake</strong></div><span class="price">£4.99</span></div>
-                        </div>
+            <div class="menu-category">
+                <h3>Sides & Desserts</h3>
+                <div class="two-column-list">
+                    <div>
+                        <h4>Rice & Breads</h4>
+                        <ul>
+                            <li><span>Plain Rice</span><span>£2.95</span></li>
+                            <li><span>Kerala Parotta <span class="allergen-tag">D, G</span></span><span>£2.95</span></li>
+                            <li><span>Chapathi</span><span>£2.00</span></li>
+                            <li><span>Veg Fried Rice</span><span>£5.99</span></li>
+                            <li><span>Chicken Fried Rice</span><span>£6.99</span></li>
+                        </ul>
+                         <h4>Street Food Specials</h4>
+                        <ul>
+                            <li><span>Chicken Kothuparotta</span><span>£9.99</span></li>
+                            <li><span>Beef Kappa Mix</span><span>£10.99</span></li>
+                        </ul>
                     </div>
-                    
-                    <div class="menu-category">
-                        <h3>Fresh Juices & Mojitos</h3>
-                         <div class="category-content-grid">
-                            <div class="menu-card menu-item"><div><strong>Mango Lassi</strong></div><span class="price">£3.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Grape Ball Juice</strong></div><span class="price">£3.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Watermelon Juice</strong></div><span class="price">£3.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Virgin Mojito</strong></div><span class="price">£3.50</span></div>
-                            <div class="menu-card menu-item"><div><strong>Passion Fruit Mojito</strong></div><span class="price">£3.50</span></div>
-                            <div class="menu-card menu-item"><div><strong>Fresh Lime Cooler</strong></div><span class="price">£2.50</span></div>
-                            <div class="menu-card menu-item"><div><strong>Ginger Beer</strong></div><span class="price">£1.99</span></div>
-                         </div>
-                    </div>
-                </div>
-
-                <div>
-                    <div class="menu-category">
-                        <h3>Desserts</h3>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item">
-                                <div><strong>Gulab Jamun</strong></div>
-                                <span class="price">£3.49</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Carrot Halwa</strong></div>
-                                <span class="price">£3.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Semya Payasam</strong>
-                                <span class="menu-note">Creamy vermicelli, milk, and sugar.</span></div>
-                                <span class="price">£3.99</span>
-                            </div>
-                            <div class="menu-card menu-item">
-                                <div><strong>Ice Cream Desserts</strong>
-                                <span class="menu-note">Ask for options including Gulab Jamun or Halwa with Ice Cream.</span></div>
-                                <span class="price">£5.75</span>
-                            </div>
-                        </div>
-                    </div>
-                    
-                    <div class="menu-category">
-                        <h3>Sides & Breads</h3>
-                        <div class="category-content-grid">
-                            <div class="menu-card menu-item"><div><strong>Kerala Parotta</strong></div><span class="price">£2.95</span></div>
-                            <div class="menu-card menu-item"><div><strong>Plain Rice</strong></div><span class="price">£2.95</span></div>
-                            <div class="menu-card menu-item"><div><strong>Chicken Fried Rice</strong></div><span class="price">£6.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Veg Fried Rice</strong></div><span class="price">£5.99</span></div>
-                            <div class="menu-card menu-item"><div><strong>Chapathi / Appam</strong></div><span class="price">£2.00</span></div>
-                        </div>
+                    <div>
+                         <h4>Desserts</h4>
+                        <ul>
+                            <li><span>Gulab Jamun <span class="allergen-tag">D, G</span></span><span>£3.49</span></li>
+                            <li><span>Carrot Halwa <span class="allergen-tag">D, G, N</span></span><span>£3.99</span></li>
+                            <li><span>Semya Payasam <span class="allergen-tag">D, G, N</span></span><span>£3.99</span></li>
+                            <li><span>Ice Cream (Vanilla/Choc/Straw)</span><span>£2.50</span></li>
+                            <li><span>Sorbet (Raspberry/Mango)</span><span>£2.50</span></li>
+                        </ul>
                     </div>
                 </div>
             </div>
+
+            <div class="menu-category">
+                <h3>Drinks</h3>
+                <div class="two-column-list">
+                    <div>
+                        <h4>Hot Drinks</h4>
+                        <ul>
+                            <li><span>Indian Tea</span><span>£2.00</span></li>
+                            <li><span>Masala Tea</span><span>£2.50</span></li>
+                            <li><span>Filter Coffee</span><span>£2.99</span></li>
+                            <li><span>Latte / Cappuccino</span><span>£1.99</span></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4>Cold Drinks & Lassi</h4>
+                        <ul>
+                            <li><span>Fresh Juices (Orange, Watermelon)</span><span>£3.99</span></li>
+                            <li><span>Mango Lassi</span><span>£3.99</span></li>
+                            <li><span>Mint Lime Cooler</span><span>£2.50</span></li>
+                            <li><span>Virgin Mojito</span><span>£3.50</span></li>
+                            <li><span>Milkshakes (Mango, Oreo)</span><span>£4.99</span></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+
         </div>
     </section>
 
     <section id="about">
         <div class="container">
-            <div class="section-title">
-                <h2 style="color: white;">Why Choose Chai D’lish?</h2>
-                <p style="color: #ddd;">More than just a restaurant, it's a feeling.</p>
-            </div>
-            <div class="features">
-                <div class="feature-box">
-                    <i class="fas fa-pepper-hot"></i>
-                    <h3>Authentic Taste</h3>
-                    <p>Traditional recipes and authentic flavors with a Kerala touch.</p>
-                </div>
-                <div class="feature-box">
-                    <i class="fas fa-couch"></i>
-                    <h3>Resto Café Comfort</h3>
-                    <p>A cosy, family-friendly space — not a full restaurant, but full of flavour.</p>
-                </div>
-                <div class="feature-box">
-                    <i class="fas fa-clock"></i>
-                    <h3>All-Day Service</h3>
-                    <p>Serving from morning until night (08:00 - 22:00) — breakfast, lunch & dinner.</p>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <section id="gallery">
-        <div class="container">
-            <div class="section-title">
-                <h2>Our Gallery</h2>
-            </div>
-            <div class="gallery-grid">
-                <img src="https://images.unsplash.com/photo-1610192244261-3f33de3f55e4?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Indian Food Platter">
-                <img src="https://images.unsplash.com/photo-1589647363585-f4a7d3877b10?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Masala Chai">
-                <img src="https://images.unsplash.com/photo-1596797038530-2c107229654b?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Indian Curry">
-                <img src="https://images.unsplash.com/photo-1631452180519-c014fe946bc7?ixlib=rb-1.2.1&auto=format&fit=crop&w=800&q=80" alt="Falooda Dessert">
-            </div>
+            <h2 class="section-title" style="color:var(--light-text);">Our Story</h2>
+            <p>
+                Chai D'Lish brings the vibrant flavors and heartfelt hospitality of Kerala, South India, right to Minehead. Every dish is prepared with authentic, traditional spices and techniques, ensuring an unparalleled culinary experience. From our famous Masala Dosa to our rich Beef Roast, we invite you to experience true, delicious Indian cooking.
+            </p>
         </div>
     </section>
 
     <section id="contact">
         <div class="container">
-            <div class="section-title">
-                <h2>Visit Us</h2>
-                <p>Experience the Taste of South India Today</p>
+            <h2 class="section-title">Visit & Contact Us</h2>
+            <div class="contact-info">
+                <p>📍 **Address:** 20 Friday street, Minehead, TA24 5TH</p>
+                <p>📞 **Call Us:** <a href="tel:+447426782449">+44 7426 782 449</a></p>
+                <p>📧 **Email:** <a href="mailto:Chaidlish@gmail.com">Chaidlish@gmail.com</a></p>
             </div>
-            <div class="contact-wrapper">
-                <div class="contact-info">
-                    <h3>Chai D’lish</h3>
-                    <p><i class="fas fa-map-marker-alt"></i> Minehead, United Kingdom</p>
-                    <p><i class="fas fa-phone"></i> <a href="tel:+441234567890">+44 123 456 7890</a></p>
-                    <p><i class="fas fa-envelope"></i> <a href="mailto:info@chaidlish.com">info@chaidlish.com</a></p>
-                    <br>
-                    <h3>Opening Hours</h3>
-                    <p><strong>Mon - Sun:</strong> 08:00 AM – 10:00 PM (22:00)</p>
-                    <br>
-                    <a href="tel:+441234567890" class="btn">Call for Takeaway</a>
-                </div>
-                <div class="map-container">
-                    <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d40365.17445353551!2d-3.513687381665534!3d51.20657512803921!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x486c1c02c2534c6f%3A0x86dce81f44fd6d17!2sMinehead!5e0!3m2!1sen!2suk!4v1678888888888!5m2!1sen!2suk" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
-                </div>
+            
+            <div class="allergen-disclaimer">
+                <strong>ALLERGY NOTICE:</strong> Our food is prepared where contamination with nuts, gluten, and other allergens is possible. Please inform our team of any allergies. <br>
+                <small>V: Vegan/Vegetarian Option | D: Dairy | G: Gluten | E: Eggs | N: Nuts</small>
             </div>
         </div>
     </section>
 
     <footer>
         <div class="container">
-            <h3>Chai D’lish — Indian Resto Café</h3>
-            <p>A Slice of South India in Every Bite</p>
-            <div class="social-links">
-                <a href="#"><i class="fab fa-instagram"></i></a>
-                <a href="#"><i class="fab fa-facebook"></i></a>
-                <a href="#"><i class="fab fa-whatsapp"></i></a>
-            </div>
-            <p style="margin-top: 20px; font-size: 0.8rem; opacity: 0.7;">©️ 2025 Chai D’lish • Minehead, UK</p>
+            &copy; 2025 Chai D'Lish. All rights reserved.
         </div>
     </footer>
 
-    <script>
-        document.addEventListener('DOMContentLoaded', function() {
-            
-            const hamburgerBtn = document.getElementById('hamburger-btn');
-            const navLinks = document.getElementById('navLinks');
-            
-            function toggleMenu() {
-                navLinks.classList.toggle('active');
-                const isExpanded = navLinks.classList.contains('active');
-                hamburgerBtn.setAttribute('aria-expanded', isExpanded);
-            }
-
-            hamburgerBtn.addEventListener('click', toggleMenu);
-
-            navLinks.querySelectorAll('a').forEach(link => {
-                link.addEventListener('click', () => {
-                    if (navLinks.classList.contains('active')) {
-                        toggleMenu();
-                    }
-                });
-            });
-
-        });
-    </script>
 </body>
 </html>
